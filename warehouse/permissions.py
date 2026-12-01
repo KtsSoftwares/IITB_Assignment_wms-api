@@ -6,7 +6,7 @@ class IsAdmin(BasePermission):
         return bool(
             request.user 
             and request.user.is_authenticated 
-            and request.user.role == "ADMIN"
+            and getattr(request.user, "role", None) == "ADMIN"
         )
 
 
@@ -15,7 +15,7 @@ class IsTechnicianOrAdmin(BasePermission):
         return bool(
             request.user
             and request.user.is_authenticated
-            and request.user.role in ("TECHNICIAN", "ADMIN")
+            and getattr(request.user, "role", None) in ("TECHNICIAN", "ADMIN")
         )
 
 
@@ -24,5 +24,5 @@ class IsAuditorOrAdmin(BasePermission):
         return bool(
             request.user
             and request.user.is_authenticated
-            and request.user.role in ("AUDITOR", "ADMIN")
+            and getattr(request.user, "role", None) in ("AUDITOR", "ADMIN")
         )
